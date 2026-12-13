@@ -1905,6 +1905,7 @@ async function sendSms(phoneNumber, templateName, data = {}) {
     }
 
     const customerName = data.customerName || '';
+    const timestamp = Date.now();
 
     try {
         // 1. 'messages' node එකේ අවසානයටම ඇති Key එක ලබා ගැනීම
@@ -1921,12 +1922,13 @@ async function sendSms(phoneNumber, templateName, data = {}) {
 
         // 2. 'msg001', 'msg002' ලෙස ඉලක්කම් 3 කින් යුතු Format එක සකසා ගැනීම
         const customKey = 'msg' + String(nextNumber).padStart(3, '0');
-
+       
         // 3. .push() වෙනුවට .set() මගින් Custom Key එක යටතේ Save කිරීම
         await database.ref(`messages/${customKey}`).set({
             customerName: customerName,
             message: message,
             number: phoneNumber,
+            timestamp: timestamp,
             status: "pending"
         });
 
